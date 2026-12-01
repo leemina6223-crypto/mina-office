@@ -82,6 +82,19 @@
     border-radius:999px;padding:7px 12px;white-space:nowrap;
   }
   .live i{width:7px;height:7px;border-radius:50%;background:#ff5d8f;display:inline-block;animation:pulse 2s ease-in-out infinite}
+  .refresh{
+    flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    width:42px;min-height:44px;padding:4px 0 3px;
+    font-family:inherit;line-height:1;cursor:pointer;
+    color:#a8204f;background:#fff;border:1px solid #fbd0e0;border-radius:14px;
+    box-shadow:0 2px 6px rgba(199,95,136,.08);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .refresh .ri{font-size:15px;line-height:1;display:inline-block}
+  .refresh .rt{font-size:8px;font-weight:800;letter-spacing:-.3px;color:#b4738c}
+  .refresh:active{transform:scale(.94);background:#fff4f9}
+  .refresh.spin .ri{animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .sec-head .t::before{content:"♥";margin-right:5px;font-size:9px;color:#f593b3;vertical-align:1px}
   .ph-ico{position:relative}
   .ph-ico::after{content:"♥";position:absolute;right:3px;bottom:1px;font-size:9px;color:#f294b2;opacity:.95}
@@ -553,6 +566,28 @@
   }
   .memo-foot{margin:12px 4px 0;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;letter-spacing:-.2px}
 
+  /* ---------- notion shortcuts ---------- */
+  .nbar{margin:0 0 12px}
+  .notion-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .nlink{
+    display:flex;align-items:center;gap:9px;min-height:56px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:10px 11px;text-decoration:none;color:inherit;
+    box-shadow:0 3px 10px rgba(199,95,136,.05);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .16s,box-shadow .16s,border-color .16s,background .16s;
+  }
+  .nlink.wide{grid-column:1 / -1}
+  .nlink:active{transform:scale(.97);background:#fff6fa;border-color:#f7cadb;box-shadow:0 2px 6px rgba(199,95,136,.12)}
+  .nlink .em{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+    background:linear-gradient(160deg,#fff9fc,#ffe7f1);border:1px solid #f9dce8;
+  }
+  .nlink .lb{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+  .nlink .lb b{font-size:12.5px;font-weight:800;letter-spacing:-.4px;line-height:1.3;color:var(--ink);word-break:keep-all}
+  .nlink .lb span{font-size:10.5px;color:var(--muted);letter-spacing:-.3px;line-height:1.3;word-break:keep-all}
+  .nlink .arw{flex:0 0 auto;font-size:11px;font-weight:800;color:#dfa9bd;padding-left:1px}
+
   /* ---------- footer ---------- */
   .foot{margin-top:26px;text-align:center;font-size:10.5px;color:#c4a6b4;letter-spacing:-.1px;line-height:1.7}
 
@@ -594,6 +629,7 @@
   body.nomotion .room,body.nomotion .map img,body.nomotion .live i{animation:none}
   .no-js .panel{display:block;margin-bottom:26px}
   .no-js .tabs{display:none}
+  .no-js .refresh{display:none}
   .no-js #panel-memo,.no-js .hint,.no-js .sbtns{display:none}
   .no-js .tasks,.no-js .task-add,.no-js .prog,.no-js .wadd,.no-js .wlist,
   .no-js .oadd,.no-js .olog{display:none}
@@ -613,6 +649,9 @@
       <h1>민아 비서실</h1>
       <p><span class="dot"></span>민아님 전용 · 공주 본부</p>
     </div>
+    <button class="refresh" id="refreshBtn" type="button" aria-label="새로고침 · 최신 화면 불러오기" title="새로고침">
+      <span class="ri">🔄</span><span class="rt">새로고침</span>
+    </button>
     <div class="live"><i></i>가동 중</div>
   </header>
 
@@ -655,49 +694,75 @@
     </div>
     <p class="hint">👆 방 뱃지를 누르면 그 파트 작업판이 열려요</p>
 
+    <div class="sec-head"><span class="t">📝 노션 비서실 바로가기</span><span class="s">누르면 노션으로 열려요</span></div>
+    <div class="notion-grid">
+      <a class="nlink wide" href="https://app.notion.com/p/42511d4b3590811ab30ef0e89efbae2a" target="_blank" rel="noopener noreferrer">
+        <span class="em">👑</span>
+        <span class="lb"><b>민아 비서실 전체</b><span>노션 비서실 허브 · 한눈에 보기</span></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="nlink" href="https://app.notion.com/p/42511d4b3590816ba03ff974f97f9ed9" target="_blank" rel="noopener noreferrer">
+        <span class="em">💅</span>
+        <span class="lb"><b>체험단 일정</b><span>노션에서 열기</span></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="nlink" href="https://app.notion.com/p/42511d4b359081b78893c48ab7a86381" target="_blank" rel="noopener noreferrer">
+        <span class="em">📸</span>
+        <span class="lb"><b>인스타 협업</b><span>노션에서 열기</span></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="nlink wide" href="https://app.notion.com/p/42511d4b35908169af49f5714ba5373d" target="_blank" rel="noopener noreferrer">
+        <span class="em">✈️</span>
+        <span class="lb"><b>여행 &amp; 정산 가계부</b><span>밴쿠버 · 도쿄 정산 한 표에</span></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="nlink" href="https://app.notion.com/p/42511d4b359081c5b768fca9a3af0189" target="_blank" rel="noopener noreferrer">
+        <span class="em">🇨🇦</span>
+        <span class="lb"><b>밴쿠버 여행</b><span>12/1~12/4</span></span>
+        <span class="arw">↗</span>
+      </a>
+      <a class="nlink" href="https://app.notion.com/p/42511d4b35908149befed1d3fc3da586" target="_blank" rel="noopener noreferrer">
+        <span class="em">🇯🇵</span>
+        <span class="lb"><b>도쿄 여행</b><span>12/21~12/23</span></span>
+        <span class="arw">↗</span>
+      </a>
+    </div>
+
     <div class="sec-head"><span class="t">파트별 진행</span><span class="s" id="allProgress">0 / 0</span></div>
     <div class="mini" id="miniProgress"></div>
 
-    <div class="sec-head"><span class="t">오늘의 보고</span><span class="s" id="reportDate">11월 27일 금요일</span></div>
+    <div class="sec-head"><span class="t">오늘의 보고</span><span class="s" id="reportDate">12월 1일 화요일</span></div>
     <div class="row">
-      <div class="ava">🛒</div>
+      <div class="ava">✈️</div>
       <div class="body">
-        <div class="tt">쿠팡 사진 리뷰 3건 등록 완료</div>
-        <div class="dd">6,231점 · 오늘 +1,211점 · 사진 노출까지 확인했어요</div>
+        <div class="tt">오늘 밤 20:40 밴쿠버 출국 (TW531)</div>
+        <div class="dd">크리스마스 마켓 12/2 16:30 · 2매 확정</div>
       </div>
-      <span class="tag done">완료</span>
+      <span class="tag soon">오늘</span>
+    </div>
+    <div class="row">
+      <div class="ava">🍣</div>
+      <div class="body">
+        <div class="tt">도쿄 예약 4건 확정</div>
+        <div class="dd">만푸쿠 · 곤파치 · N'EX · 츠키지 스시쿠로 / 시부야스카이 12/7 00:00 · 히키니쿠토코메 12/14 08:55 대기</div>
+      </div>
+      <span class="tag done">4건 확정</span>
     </div>
     <div class="row">
       <div class="ava">💅</div>
       <div class="body">
-        <div class="tt">뷰티 체험단 5건 신청 완료</div>
-        <div class="dd">리뷰노트 4곳 + 포포몬 쏠네일 · 다음 발표는 오늘 18:00</div>
+        <div class="tt">섬세하나네일 청라본점 신청 완료</div>
+        <div class="dd">12/11 발표 · 외 12건 발표 대기</div>
       </div>
-      <span class="tag done">완료</span>
+      <span class="tag wait">12건 대기</span>
     </div>
     <div class="row">
-      <div class="ava">📸</div>
+      <div class="ava">🛒</div>
       <div class="body">
-        <div class="tt">KBO 골든글러브 틱톡 캡션 작성 완료</div>
-        <div class="dd">직관 영상 + 144경기 감동 캡션 · 예매 오픈 일정만 확인하면 돼요</div>
+        <div class="tt">쿠팡 사진 리뷰 7,137점</div>
+        <div class="dd">누적 84건 · 잔여 33건</div>
       </div>
-      <span class="tag done">완료</span>
-    </div>
-    <div class="row">
-      <div class="ava">👗</div>
-      <div class="body">
-        <div class="tt">밴쿠버 4~8°C 비 대비 코디 정리</div>
-        <div class="dd">방수 아우터·방수 첼시부츠 중심, 일차별로 짜 뒀어요</div>
-      </div>
-      <span class="tag done">완료</span>
-    </div>
-    <div class="row">
-      <div class="ava">⏳</div>
-      <div class="body">
-        <div class="tt">민아님 답을 기다리는 일</div>
-        <div class="dd">시부야 스카이 카드·여권 · 아이폰 케이스 사진 · 스튜디오 비도 날짜 · 도쿄 코디</div>
-      </div>
-      <span class="tag wait">대기</span>
+      <span class="tag done">진행 중</span>
     </div>
   </section>
 
@@ -708,6 +773,16 @@
       <div>
         <h2>체험단실</h2>
         <p>오늘 5건 신청 완료 · 다음 발표는 오늘 18:00</p>
+      </div>
+    </div>
+
+    <div class="nbar">
+      <div class="notion-grid">
+        <a class="nlink wide" href="https://app.notion.com/p/42511d4b3590816ba03ff974f97f9ed9" target="_blank" rel="noopener noreferrer">
+          <span class="em">💅</span>
+          <span class="lb"><b>체험단 일정 노션에서 보기</b><span>발표일 · 리뷰 마감 · 방문 조건</span></span>
+          <span class="arw">↗</span>
+        </a>
       </div>
     </div>
 
@@ -876,6 +951,26 @@
       </div>
     </div>
 
+    <div class="nbar">
+      <div class="notion-grid">
+        <a class="nlink wide" href="https://app.notion.com/p/42511d4b35908169af49f5714ba5373d" target="_blank" rel="noopener noreferrer">
+          <span class="em">✈️</span>
+          <span class="lb"><b>여행 &amp; 정산 가계부 노션에서 보기</b><span>두 여행 일정 · 준비물 · 정산 표</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="nlink" href="https://app.notion.com/p/42511d4b359081c5b768fca9a3af0189" target="_blank" rel="noopener noreferrer">
+          <span class="em">🇨🇦</span>
+          <span class="lb"><b>밴쿠버</b><span>12/1~12/4</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="nlink" href="https://app.notion.com/p/42511d4b35908149befed1d3fc3da586" target="_blank" rel="noopener noreferrer">
+          <span class="em">🇯🇵</span>
+          <span class="lb"><b>도쿄</b><span>12/21~12/23</span></span>
+          <span class="arw">↗</span>
+        </a>
+      </div>
+    </div>
+
     <div class="prog" data-prog="travel">
       <div class="top"><span class="lab">✈️ 여행본부 할 일</span><span class="cnt" data-count="travel">0 / 0 완료</span></div>
       <div class="pbar"><i data-fill="travel"></i></div>
@@ -937,6 +1032,16 @@
       <div>
         <h2>인스타 협업</h2>
         <p>@_my.nana_ · 뷰티·리빙 PPL · 확인할 일 8건</p>
+      </div>
+    </div>
+
+    <div class="nbar">
+      <div class="notion-grid">
+        <a class="nlink wide" href="https://app.notion.com/p/42511d4b359081b78893c48ab7a86381" target="_blank" rel="noopener noreferrer">
+          <span class="em">📸</span>
+          <span class="lb"><b>인스타 협업 노션에서 보기</b><span>진행 중 · 대기 협업과 회신 필요 건</span></span>
+          <span class="arw">↗</span>
+        </a>
       </div>
     </div>
 
@@ -1165,7 +1270,7 @@
     <div class="memo-foot"><span id="memoCount"></span><span>체크하면 완료로 넘어가요</span></div>
   </section>
 
-  <p class="foot">민아 비서실 · 공주 본부 v2<br>2026.11.27 기준 최신 보고 · 할 일·옷장·메모는 이 기기에 저장</p>
+  <p class="foot">민아 비서실 · 공주 본부 v2<br>2026.12.01 기준 최신 보고 · 할 일·옷장·메모는 이 기기에 저장</p>
 </div>
 
 <div class="sheet-back" id="sheetBack"></div>
@@ -2060,6 +2165,17 @@
   if (inputEl) inputEl.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); addMemo(); }
   });
+
+  /* ================= 새로고침 (캐시 우회) ================= */
+  var refreshBtn = document.getElementById("refreshBtn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      refreshBtn.classList.add("spin");
+      var url = window.location.pathname + "?v=" + Date.now();
+      try { window.location.replace(url); }
+      catch (e) { window.location.reload(); }
+    });
+  }
 
   /* ================= init ================= */
   loadTasks();
