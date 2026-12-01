@@ -70,7 +70,7 @@
     border:1px solid #fbd3e3;
     box-shadow:0 5px 12px rgba(199,95,136,.10),inset 0 1px 0 #fff;
   }
-  .brand{min-width:0}
+  .brand{min-width:0;overflow:hidden}
   .brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.6px}
   .brand h1::after{content:" 🎀";font-size:14px;letter-spacing:0;vertical-align:2px}
   .brand p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:5px;letter-spacing:-.2px}
@@ -95,6 +95,11 @@
   .refresh:active{transform:scale(.94);background:#fff4f9}
   .refresh.spin .ri{animation:spin .7s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:380px){
+    .refresh{width:38px}
+    .refresh .rt{display:none}
+    .live{padding:7px 10px;font-size:11.5px}
+  }
   .sec-head .t::before{content:"♥";margin-right:5px;font-size:9px;color:#f593b3;vertical-align:1px}
   .ph-ico{position:relative}
   .ph-ico::after{content:"♥";position:absolute;right:3px;bottom:1px;font-size:9px;color:#f294b2;opacity:.95}
